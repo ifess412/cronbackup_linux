@@ -1,0 +1,7 @@
+.git
+.env
+servers.json
+backup_config.json
+__pycache__/
+*.sql
+*.gz

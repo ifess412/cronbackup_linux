@@ -1,0 +1,47 @@
+services:
+  cronbackup:
+    build: .
+    container_name: cronbackup20
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Монтуємо папку на хості (зліва), щоб бекапи не зникли після видалення контейнера
+      # - ./backups:/app/backups
+      - db_backups:/app/backups
+      # Монтуємо локальний час хоста, щоб cron спрацьовував за вашим часовим поясом
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    networks:
+      - backup_network
+      # РОЗКОМЕНТУЙТЕ рядок нижче, якщо БД в іншій Docker-мережі на цьому ж сервері:
+      - db_external_network
+      - db_external_network_2
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  db_backups:
+    name: db_backups
+
+networks:
+  # Наша внутрішня мережа за замовчуванням
+  backup_network:
+    driver: bridge
+
+  # Мережа №1: Для першого сервера БД
+  # РОЗКОМЕНТУЙТЕ цей блок, якщо БД працює в іншій Docker-мережі на цьому ж сервері:
+  db_external_network:
+    external: true
+    # name: назва_існуючої_мережі_де_знаходиться_бд
+    name: production_net
+
+  # Мережа №2: Для другого сервера БД (Yii2 проєкт)
+  # РОЗКОМЕНТУЙТЕ цей блок, якщо БД працює в іншій Docker-мережі на цьому ж сервері:
+  db_external_network_2:
+    external: true
+    # name: назва_існуючої_мережі_де_знаходиться_бд
+    name: yii2_production_net
