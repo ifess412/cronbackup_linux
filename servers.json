@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Clientmanager (MariaDB 11.8)",
+    "db_host": "db",
+    "db_port": 3306,
+    "db_user": "root",
+    "db_pass": "3597bluE!s14",
+    "db_ssl_mode": "ENABLED",
+    "run_cmd": "mariadb-dump",
+    "databases": ["cmappdb1"]
+  },
+  {
+    "name": "HelpDesk (MySQL 5.6)",
+    "db_host": "helpdesk_db",
+    "db_port": 3306,
+    "db_user": "helpdesk_db_user",
+    "db_pass": "3597bluE",
+    "db_ssl_mode": "DISABLED",
+    "run_cmd": "python-native", 
+    "databases": ["helpdesk_db"]
+  }
+]

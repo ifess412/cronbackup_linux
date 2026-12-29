@@ -17,7 +17,7 @@ RUN chmod +x /app/backup_script.py
 RUN touch /var/log/cron.log
 
 RUN echo "PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin" > /etc/cron.d/backup-cron && \
-    echo "0 23 * * * root /usr/local/bin/python /app/backup_script.py > /proc/1/fd/1 2>/proc/1/fd/2" >> /etc/cron.d/backup-cron && \
+    echo "0 23 * * * root /usr/local/bin/python /app/backup_script.py >> /var/log/cron.log 2>&1" >> /etc/cron.d/backup-cron && \
     echo "" >> /etc/cron.d/backup-cron && \
     chmod 0644 /etc/cron.d/backup-cron
 

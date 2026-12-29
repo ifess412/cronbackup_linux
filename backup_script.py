@@ -3,6 +3,7 @@ import os
 import sys
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 import subprocess
 import mysql.connector
 import time
@@ -17,12 +18,25 @@ from utils.archiver import compress_file_to_zip
 from utils.storage import clean_old_backups, upload_to_ftps_and_clean
 
 LOG_FILE = os.path.join(SCRIPT_DIR, "backup_log.txt")
+
+# Налаштовуємо ротацію: макс. 5 МБ на файл, зберігати 3 попередні файли
+file_handler = RotatingFileHandler(
+    LOG_FILE,
+    maxBytes=5 * 1024 * 1024,  # 5 МБ (у байтах)
+    backupCount=3,             # Кількість старих файлів (backup_log.txt.1, .2, .3)
+    encoding="utf-8"
+)
+
 logging.basicConfig(
-    filename=LOG_FILE,
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S"
+    datefmt="%Y-%m-%d %H:%M:%S",
+    handlers=[
+        file_handler,                     # Запис у файл із ротацією
+        logging.StreamHandler(sys.stdout) # Вивід у журнал контейнера (docker logs)
+    ]
 )
+
 
 # Завантажуємо глобальні налаштування для Telegram та FTP (вони лишаються в .env)
 load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
@@ -176,7 +190,7 @@ if __name__ == "__main__":
         os.makedirs(BACKUP_DIR, exist_ok=True)
         
         # Завантажуємо список серверів із нашого JSON
-        json_path = os.path.join(SCRIPT_DIR, "backup_config.json")
+        json_path = os.path.join(SCRIPT_DIR, "servers.json")
         if not os.path.exists(json_path):
             raise FileNotFoundError(f"Файл конфігурації не знайдено: {json_path}")
 
