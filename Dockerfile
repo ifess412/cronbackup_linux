@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1
 # Встановлюємо cron та mariadb-client для роботи mariadb-dump
 RUN apt-get update && apt-get install -y --no-install-recommends \
     cron \
-    mariadb-client-core \
+    mariadb-client \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
