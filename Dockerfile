@@ -1,9 +1,12 @@
 FROM python:3.12-slim
 
+# Вимикаємо буферизацію виводу для миттєвого відображення логів у docker logs
+ENV PYTHONUNBUFFERED=1
+
 # Встановлюємо cron та mariadb-client для роботи mariadb-dump
 RUN apt-get update && apt-get install -y --no-install-recommends \
     cron \
-    mariadb-client \
+    mariadb-client-core \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

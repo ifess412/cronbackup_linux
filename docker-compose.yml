@@ -1,6 +1,7 @@
 services:
   cronbackup:
-    build: .
+    # build: .
+    image: ghcr.io/ifess412/cronbackup_linux:latest
     container_name: cronbackup
     restart: unless-stopped
     env_file:
@@ -9,7 +10,7 @@ services:
       # Монтуємо папку на хості (зліва), щоб бекапи не зникли після видалення контейнера
       # - ./backups:/app/backups
       - db_backups:/app/backups
-      - ./servers.json:/app/servers.json:ro
+      # - ./servers.json:/app/servers.json:ro
       # Монтуємо локальний час хоста, щоб cron спрацьовував за вашим часовим поясом
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro

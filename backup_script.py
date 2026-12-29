@@ -138,7 +138,7 @@ def backup_single_database(db_name, server):
             cursor.close()
             conn.close()
 
-        # === ТУТ ЗАЛИШАЄТЬСЯ ВАШ НЕЗМІННИЙ КОД СТИСНЕННЯ ZIP ТА ВІДПРАВКИ НА FTP ===
+        # === КОД СТИСНЕННЯ ZIP ТА ВІДПРАВКИ НА FTP ===
         compressed_file_path = compress_file_to_zip(backup_file)
         file_size_mb = os.path.getsize(compressed_file_path) / (1024 * 1024)
         
@@ -154,7 +154,6 @@ def backup_single_database(db_name, server):
         success_info = (
             f"<b>✅ БЕКАП УСПІШНИЙ</b>\n\n"
             f"<b>Назва:</b> {server['name']}\n"
-            f"<b>Метод:</b> {run_cmd}\n"
             f"<b>Сервер:</b> {host}:{port}\n"
             f"<b>База:</b> {db_name}\n"
             f"<b>Розмір ZIP:</b> {file_size_mb:.2f} MB\n"
@@ -183,7 +182,6 @@ def backup_single_database(db_name, server):
 
 if __name__ == "__main__":
     try:
-        # Перевіряємо тільки Telegram-токен, оскільки налаштування БД тепер динамічні
         if not all([TG_BOT_TOKEN, TG_CHAT_ID]):
             raise ValueError("Параметри сповіщень Telegram відсутні у файлі .env")
         
